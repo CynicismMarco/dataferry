@@ -1,0 +1,18 @@
+default_source: demo
+
+server:
+  host: 127.0.0.1
+  port: 8080
+  # api_key: ${DATAFERRY_API_KEY}
+  read_only: false
+
+audit:
+  enabled: true
+  path: ./logs/audit.jsonl
+
+sources:
+  demo:
+    url: sqlite:///./demo.db
+    writable: true
+    allowed_tables: [customers, orders]
+    pool_pre_ping: true

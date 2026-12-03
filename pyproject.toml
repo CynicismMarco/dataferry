@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataferry"
+version = "0.1.0"
+description = "A configuration-driven multi-database data gateway with CLI and REST API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "CynicismMarco" }]
+keywords = ["database", "data-gateway", "sqlalchemy", "fastapi", "cli", "etl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pandas>=2.2.3,<3",
+    "pydantic>=2.9,<3",
+    "PyYAML>=6.0.2,<7",
+    "sqlalchemy>=2.0.36,<2.1",
+    "sqlparse>=0.5,<1",
+    "typer>=0.15,<1",
+    "uvicorn[standard]>=0.32,<1",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+mysql = ["pymysql>=1.1"]
+oracle = ["oracledb>=2.4"]
+db2 = ["ibm-db>=3.2"]
+dev = [
+    "httpx>=0.28",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/CynicismMarco/dataferry"
+Repository = "https://github.com/CynicismMarco/dataferry"
+Issues = "https://github.com/CynicismMarco/dataferry/issues"
+
+[project.scripts]
+dataferry = "dataferry.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataferry"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
